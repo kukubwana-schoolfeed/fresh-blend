@@ -1,0 +1,161 @@
+@import url('https://api.fontshare.com/v2/css?f[]=clash-display@700,600,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --green: #1B8A3E;
+  --green-dark: #0D5C26;
+  --green-light: #2DB055;
+  --green-pale: #E8F5EE;
+  --pink: #F2456A;
+  --pink-light: #FF6B8A;
+  --pink-pale: #FFF0F3;
+  --yellow: #FFD166;
+  --orange: #FF8C42;
+  --bg: #FAFAF5;
+  --bg-card: #FFFFFF;
+  --text-dark: #1A1A2E;
+  --text-muted: #666666;
+  --border: rgba(27,138,62,0.15);
+  --white: #FFFFFF;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text-dark);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'Clash Display', sans-serif;
+}
+
+h1 { font-weight: 700; letter-spacing: -0.03em; }
+h2 { font-weight: 600; letter-spacing: -0.02em; }
+
+/* Liquid fill buttons */
+.btn-primary {
+  background: var(--pink);
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 16px 36px;
+  border-radius: 100px;
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  border: none;
+  transition: box-shadow 0.3s ease, color 0.3s ease;
+  z-index: 1;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 0;
+  background: var(--green);
+  transition: height 0.3s ease;
+  z-index: -1;
+}
+.btn-primary:hover::before { height: 100%; }
+.btn-primary:hover { box-shadow: 0 0 30px rgba(242,69,106,0.4); }
+
+.btn-secondary {
+  background: transparent;
+  border: 2px solid var(--green);
+  color: var(--green);
+  padding: 14px 32px;
+  border-radius: 100px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover {
+  background: var(--green);
+  color: white;
+}
+
+/* Keyframes */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0px) rotate(-3deg); }
+  50% { transform: translateY(-20px) rotate(3deg); }
+}
+@keyframes floatUpAlt {
+  0%, 100% { transform: translateY(0px) rotate(2deg); }
+  50% { transform: translateY(-15px) rotate(-2deg); }
+}
+@keyframes floatUpSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-25px) rotate(5deg); }
+}
+@keyframes fruitOrbit1 {
+  0% { transform: translate(0,0) rotate(0deg); }
+  25% { transform: translate(30px,-40px) rotate(90deg); }
+  50% { transform: translate(60px,0) rotate(180deg); }
+  75% { transform: translate(30px,40px) rotate(270deg); }
+  100% { transform: translate(0,0) rotate(360deg); }
+}
+@keyframes fruitOrbit2 {
+  0% { transform: translate(0,0) rotate(0deg); }
+  100% { transform: translate(0,0) rotate(-360deg); }
+}
+@keyframes fruitRise {
+  0% { opacity: 0; transform: translateY(60px) rotate(-10deg); }
+  100% { opacity: 1; transform: translateY(0) rotate(10deg); }
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@keyframes blob {
+  0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+  50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+}
+
+.animate-blob { animation: blob 8s ease-in-out infinite; }
+.animation-delay-2000 { animation-delay: 2s; }
+.animation-delay-4000 { animation-delay: 4s; }
+
+/* Marquee */
+.marquee-track {
+  animation: marquee 20s linear infinite;
+  white-space: nowrap;
+  display: inline-flex;
+}
+
+/* Card hover */
+.product-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(27,138,62,0.18);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 3px; }

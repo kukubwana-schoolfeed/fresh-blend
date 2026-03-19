@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env
+.env.local
+.env*.local
+fresh-blend/
+*.log
+.DS_Store
